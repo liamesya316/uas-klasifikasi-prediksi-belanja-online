@@ -1,5 +1,3 @@
-from google.colab import files
-files.download("app.py")
 import os
 import joblib
 import pandas as pd
