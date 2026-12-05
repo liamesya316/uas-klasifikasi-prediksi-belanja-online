@@ -3,7 +3,7 @@ import joblib
 import pandas as pd
 import streamlit as st
 
-st.set_page_config(page_title="Prediksi Niat Beli Pengunjung", page_icon="🛒", layout="wide")
+st.set_page_config(page_title="Prediksi Niat Beli Pengunjung", layout="wide")
 
 
 @st.cache_resource
@@ -20,11 +20,11 @@ threshold = package["threshold"]
 feature_columns = package["feature_columns"]
 cats = package["categories"]
 
-st.title("🛒 Prediksi Niat Pembelian Pengunjung Toko Online")
+st.title("Prediksi Niat Pembelian Pengunjung Toko Online")
 st.caption(f"Model: **{package['algorithm']}** | Threshold keputusan: **{threshold:.2f}** | "
            "Dataset: UCI Online Shoppers Purchasing Intention")
 
-tab1, tab2 = st.tabs(["🔮 Prediksi", "📊 Performa Model"])
+tab1, tab2 = st.tabs(["Prediksi", "Performa Model"])
 
 with tab1:
     st.subheader("Masukkan data sesi pengunjung")
@@ -86,9 +86,9 @@ with tab1:
         st.progress(min(max(proba, 0.0), 1.0))
 
         if proba >= threshold:
-            st.success("✅ Pengunjung diprediksi AKAN MEMBELI. Pertimbangkan penawaran atau live chat untuk menutup transaksi.")
+            st.success("Pengunjung diprediksi AKAN MEMBELI. Pertimbangkan penawaran atau live chat untuk menutup transaksi.")
         else:
-            st.warning("⚠️ Pengunjung diprediksi TIDAK membeli. Pertimbangkan retargeting atau kupon agar tertarik.")
+            st.warning("Pengunjung diprediksi TIDAK membeli. Pertimbangkan retargeting atau kupon agar tertarik.")
 
 with tab2:
     st.subheader("Hasil evaluasi pada data test (kelas 'Beli')")
